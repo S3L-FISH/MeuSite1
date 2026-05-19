@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<title>ALG Motors</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background:#0a0a0f;
+    font-family:'Exo 2', sans-serif;
+    color:#f0f0f8;
+}
+
+/* ── HEADER ── */
+header{
+    background-color:#111118;
+    border-bottom:2px solid #e8b800;
+    padding:15px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+header h1{
+    color:#e8b800;
+    letter-spacing:6px;
+    font-family:'Rajdhani', sans-serif;
+    font-size:1.8rem;
+}
+header p{color:#7070a0;font-size:13px;}
+
+/* ── NAV ── */
+nav{
+    background-color:#16161f;
+    border-bottom:1px solid #2a2a3a;
+    padding:0 30px;
+    display:flex;
+    align-items:center;
+}
+nav a{
+    color:#7070a0;
+    text-decoration:none;
+    font-size:13px;
+    padding:16px 18px;
+    display:inline-block;
+    border-bottom:2px solid transparent;
+    transition:0.3s;
+    letter-spacing:1px;
+}
+nav a:hover, nav a.ativo{
+    color:#e8b800;
+    border-bottom-color:#e8b800;
+}
+
+/* ── BUSCA ── */
+.busca-area{
+    text-align:center;
+    padding:24px 20px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+.busca-area input{
+    padding:10px 18px;
+    width:300px;
+    background:#16161f;
+    border:1px solid #2a2a3a;
+    color:#f0f0f8;
+    font-family:'Exo 2', sans-serif;
+    font-size:14px;
+    transition:0.3s;
+}
+.busca-area input:focus{
+    border-color:#e8b800;
+    outline:none;
+}
+.busca-area input::placeholder{color:#4a4a6a;}
+
+/* ── FILTROS DE CATEGORIA ── */
+.filtros{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    padding:0 20px 24px;
+    flex-wrap:wrap;
+}
+.filtro-btn{
+    background:transparent;
+    border:1px solid #2a2a3a;
+    color:#7070a0;
+    padding:8px 22px;
+    cursor:pointer;
+    font-family:'Exo 2', sans-serif;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    transition:0.3s;
+}
+.filtro-btn:hover, .filtro-btn.ativo{
+    border-color:#e8b800;
+    color:#e8b800;
+    background:rgba(232,184,0,0.07);
+}
+.filtro-btn.oferta.ativo, .filtro-btn.oferta:hover{
+    border-color:#ff4d00;
+    color:#ff4d00;
+    background:rgba(255,77,0,0.07);
+}
+
+/* ── CONTAINER & CARDS ── */
+.container{
+    padding:10px 20px 4px;
+    text-align:center;
+}
+.container h2{
+    font-family:'Rajdhani', sans-serif;
+    letter-spacing:4px;
+    font-size:1.3rem;
+    color:#7070a0;
+    text-transform:uppercase;
+}
+
+.filmes{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:#16161f;
+    width:240px;
+    position:relative;
+    border:1px solid #2a2a3a;
+    opacity:0;
+    transform:translateY(30px);
+    animation:cardEntrar 0.6s ease forwards;
+    animation-delay:calc(var(--i)*0.08s);
+    transition:transform 0.3s, box-shadow 0.3s;
+    flex-shrink:0;
+}
+.card.escondido{
+    display:none;
+}
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.6), 0 0 0 1px #e8b800;
+    z-index:2;
+}
+@keyframes cardEntrar{
+    to{opacity:1;transform:translateY(0);}
+}
+.card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    display:block;
+    filter:brightness(0.85);
+    transition:filter 0.3s;
+}
+.card:hover img{filter:brightness(1);}
+
+.card-corpo{padding:14px;}
+.card-cat{
+    font-size:9px;
+    letter-spacing:3px;
+    color:#7070a0;
+    text-transform:uppercase;
+    margin-bottom:4px;
+}
+.card-nome{
+    font-size:1.1rem;
+    letter-spacing:2px;
+    color:#f0f0f8;
+    font-weight:bold;
+    margin-bottom:6px;
+    font-family:'Rajdhani', sans-serif;
+}
+.card-desc{
+    font-size:11px;
+    color:#7070a0;
+    margin-bottom:10px;
+    line-height:1.5;
+}
+.preco{
+    font-size:1rem;
+    font-weight:bold;
+    color:#00d68f;
+    margin-bottom:4px;
+}
+.preco-original{
+    font-size:10px;
+    color:#7070a0;
+    text-decoration:line-through;
+    margin-bottom:8px;
+}
+.tag-oferta{
+    display:inline-block;
+    background:#ff4d00;
+    color:white;
+    font-size:9px;
+    letter-spacing:2px;
+    padding:2px 8px;
+    margin-bottom:8px;
+    text-transform:uppercase;
+}
+
+.card-botoes{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+}
+
+/* ── BOTÕES ── */
+.btn{
+    background:transparent;
+    border:1px solid #e8b800;
+    color:#e8b800;
+    padding:10px;
+    cursor:pointer;
+    transition:0.3s;
+    text-decoration:none;
+    display:inline-block;
+    font-family:'Exo 2', sans-serif;
+    font-size:12px;
+    letter-spacing:1px;
+    text-align:center;
+}
+.btn:hover{
+    background:#e8b800;
+    color:#0a0a0f;
+}
+.btn-carrinho{
+    background:rgba(0,214,143,0.1);
+    border:1px solid #00d68f;
+    color:#00d68f;
+    font-size:10px;
+    letter-spacing:1px;
+    padding:10px;
+    cursor:pointer;
+    transition:0.3s;
+    text-transform:uppercase;
+    font-family:'Exo 2', sans-serif;
+}
+.btn-carrinho:hover{
+    background:#00d68f;
+    color:#0a0a0f;
+}
+
+/* ── FAV ── */
+.fav{
+    position:absolute;
+    top:8px;
+    right:8px;
+    background:rgba(10,10,15,0.7);
+    border:1px solid #2a2a3a;
+    color:#7070a0;
+    font-size:16px;
+    width:32px;
+    height:32px;
+    cursor:pointer;
+    transition:0.3s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.fav.ativo{color:#ff3b3b;border-color:#ff3b3b;}
+.fav:hover{border-color:#e8b800;color:#e8b800;}
+
+/* ── STATUS ── */
+#status{font-size:13px;color:#7070a0;}
+#status.logado{color:#00d68f;}
+
+/* ── OVERLAY ── */
+#overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    z-index:1500;
+}
+
+/* ── LOGIN BOX ── */
+#loginBox{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#111118;
+    border:1px solid #2a2a3a;
+    width:360px;
+    z-index:2500;
+    box-shadow:0 40px 80px rgba(0,0,0,0.8);
+}
+.modal-header{
+    background:#16161f;
+    padding:20px 24px;
+    border-bottom:1px solid #2a2a3a;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#e8b800;
+    font-size:14px;
+    letter-spacing:4px;
+    font-family:'Rajdhani', sans-serif;
+}
+.modal-corpo{padding:24px;}
+.modal-corpo input, .modal-corpo select{
+    display:block;
+    width:100%;
+    background:#16161f;
+    border:1px solid #2a2a3a;
+    color:#f0f0f8;
+    font-size:14px;
+    padding:12px 16px;
+    margin-bottom:14px;
+    font-family:'Exo 2', sans-serif;
+    transition:0.3s;
+}
+.modal-corpo input:focus, .modal-corpo select:focus{
+    border-color:#e8b800;
+    outline:none;
+}
+.modal-corpo select option{background:#16161f;}
+.dica{font-size:11px;color:#7070a0;margin-bottom:14px;}
+.show-pass{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    color:#7070a0;
+    margin-bottom:16px;
+    cursor:pointer;
+}
+.fechar{
+    background:transparent;
+    border:1px solid #ff3b3b;
+    color:#ff3b3b;
+    width:28px;
+    height:28px;
+    cursor:pointer;
+    font-size:14px;
+    transition:0.3s;
+}
+.fechar:hover{background:#ff3b3b;color:white;}
+
+/* ── CARRINHO BTN FLUTUANTE ── */
+#carritoBtn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:#e8b800;
+    color:#0a0a0f;
+    border:none;
+    width:58px;
+    height:58px;
+    font-size:22px;
+    cursor:pointer;
+    z-index:1000;
+    box-shadow:0 8px 25px rgba(232,184,0,0.4);
+    transition:transform 0.3s;
+}
+#carritoBtn:hover{transform:scale(1.1);}
+#carritoCount{
+    position:absolute;
+    top:-6px;
+    right:-6px;
+    background:#ff4d00;
+    color:white;
+    font-size:10px;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+/* ── SIDEBAR CARRINHO ── */
+#carrinhoSidebar{
+    position:fixed;
+    top:0;
+    right:-420px;
+    width:420px;
+    height:100vh;
+    background:#111118;
+    border-left:1px solid #2a2a3a;
+    z-index:2000;
+    transition:right 0.4s cubic-bezier(0.4,0,0.2,1);
+    display:flex;
+    flex-direction:column;
+}
+#carrinhoSidebar.aberto{right:0;}
+.carr-header{
+    padding:20px 24px;
+    border-bottom:1px solid #2a2a3a;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#e8b800;
+    font-size:14px;
+    letter-spacing:3px;
+    font-family:'Rajdhani', sans-serif;
+}
+.carr-itens{flex:1;overflow-y:auto;padding:16px;}
+.carr-item{
+    background:#16161f;
+    border:1px solid #2a2a3a;
+    padding:12px;
+    margin-bottom:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+}
+.carr-item-nome{font-size:13px;color:#f0f0f8;margin-bottom:2px;}
+.carr-item-preco{color:#00d68f;font-size:11px;}
+.remover{
+    background:none;
+    border:1px solid #2a2a3a;
+    color:#ff3b3b;
+    width:28px;
+    height:28px;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:0.3s;
+    font-size:13px;
+}
+.remover:hover{background:#ff3b3b;color:white;border-color:#ff3b3b;}
+.carr-footer{padding:16px 24px;border-top:1px solid #2a2a3a;}
+.carr-total{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:14px;
+    color:#00d68f;
+    font-family:'Rajdhani', sans-serif;
+    font-size:1.1rem;
+    letter-spacing:2px;
+}
+
+/* ── PAGAMENTO SIDEBAR ── */
+#pagamentoBox{
+    display:none;
+    padding:0 24px 24px;
+    border-top:1px solid #2a2a3a;
+    margin-top:8px;
+}
+#pagamentoBox h3{
+    color:#e8b800;
+    font-family:'Rajdhani', sans-serif;
+    letter-spacing:3px;
+    font-size:13px;
+    margin-bottom:14px;
+    margin-top:16px;
+}
+.pagamento-opcoes{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-bottom:14px;
+}
+.pag-btn{
+    background:transparent;
+    border:1px solid #2a2a3a;
+    color:#7070a0;
+    padding:10px;
+    cursor:pointer;
+    font-family:'Exo 2', sans-serif;
+    font-size:11px;
+    letter-spacing:1px;
+    transition:0.3s;
+    text-transform:uppercase;
+}
+.pag-btn:hover, .pag-btn.ativo{
+    border-color:#e8b800;
+    color:#e8b800;
+    background:rgba(232,184,0,0.07);
+}
+#camposPix, #camposCartao, #camposBoleto{display:none;}
+#camposPix p{
+    font-size:12px;
+    color:#7070a0;
+    line-height:1.6;
+    margin-bottom:12px;
+}
+.pix-code{
+    background:#16161f;
+    border:1px solid #2a2a3a;
+    padding:12px;
+    font-size:11px;
+    color:#00d68f;
+    letter-spacing:1px;
+    word-break:break-all;
+    margin-bottom:12px;
+    text-align:center;
+}
+
+footer{
+    background-color:#111118;
+    border-top:1px solid #2a2a3a;
+    color:#7070a0;
+    text-align:center;
+    padding:16px;
+    margin-top:40px;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+/* sem resultados */
+#semResultados{
+    display:none;
+    text-align:center;
+    padding:60px 20px;
+    color:#7070a0;
+    font-size:14px;
+    letter-spacing:2px;
+    width:100%;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>ALG MOTORS</h1>
+        <p>Carros e motos saindo de fábrica!</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;">
+        <span id="status">● Não logado</span>
+        <button onclick="abrirLogin()" class="btn">Login</button>
+    </div>
+</header>
+
+<nav>
+    <a href="#" class="ativo" onclick="filtrar('todos',this)">Início</a>
+    <a href="#" onclick="filtrar('carro',this)">Carros</a>
+    <a href="#" onclick="filtrar('moto',this)">Motos</a>
+    <a href="#" onclick="filtrar('oferta',this)">Ofertas</a>
+</nav>
+
+<div class="busca-area">
+    <input type="text" id="busca" placeholder="Buscar veículo..." oninput="buscar()">
+    <button class="btn" onclick="buscar()">Buscar</button>
+</div>
+
+
+
+<div class="container">
+    <h2>Veículos em Destaque</h2>
+</div>
+
+<div class="filmes" id="listaCards">
+
+    <!-- CARRO 1 -->
+    <div class="card" style="--i:1" data-categoria="carro" data-nome="Porsche 911 GTS">
+        <div style="overflow:hidden;position:relative;">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80" alt="Porsche 911 GTS">
+            <button class="fav" onclick="toggleFav(this)">♡</button>
+        </div>
+        <div class="card-corpo">
+            <div class="card-cat">esportivo · carro</div>
+            <div class="card-nome">Porsche 911 GTS</div>
+            <div class="card-desc">3.0 H6 Biturbo · 480cv · 2022</div>
+            <div class="preco">R$ 950.000</div>
+            <div class="card-botoes">
+                <button class="btn" onclick="comprarAgora('Porsche 911 GTS', 950000)">Comprar</button>
+                <button class="btn-carrinho" onclick="adicionarCarrinho('Porsche 911 GTS', 950000)">+ Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRO 2 -->
+    <div class="card" style="--i:2" data-categoria="carro" data-nome="Ferrari F8 Tributo">
+        <div style="overflow:hidden;position:relative;">
+            <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=400&q=80" alt="Ferrari F8">
+            <button class="fav" onclick="toggleFav(this)">♡</button>
+        </div>
+        <div class="card-corpo">
+            <div class="card-cat">esportivo · carro</div>
+            <div class="card-nome">Ferrari F8 Tributo</div>
+            <div class="card-desc">3.9 V8 Biturbo · 720cv · 2023</div>
+            <div class="preco">R$ 2.100.000</div>
+            <div class="card-botoes">
+                <button class="btn" onclick="comprarAgora('Ferrari F8 Tributo', 2100000)">Comprar</button>
+                <button class="btn-carrinho" onclick="adicionarCarrinho('Ferrari F8 Tributo', 2100000)">+ Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRO 3 – OFERTA -->
+    <div class="card" style="--i:3" data-categoria="carro oferta" data-nome="BMW M3 Competition">
+        <div style="overflow:hidden;position:relative;">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&q=80" alt="BMW M3">
+            <button class="fav" onclick="toggleFav(this)">♡</button>
+        </div>
+        <div class="card-corpo">
+            <div class="card-cat">sedã esportivo · carro</div>
+            <div class="card-nome">BMW M3 Competition</div>
+            <div class="card-desc">3.0 I6 Biturbo · 503cv · 2021</div>
+            <div class="tag-oferta">🔥 Oferta</div>
+            <div class="preco-original">R$ 650.000</div>
+            <div class="preco">R$ 570.000</div>
+            <div class="card-botoes">
+                <button class="btn" onclick="comprarAgora('BMW M3 Competition', 570000)">Comprar</button>
+                <button class="btn-carrinho" onclick="adicionarCarrinho('BMW M3 Competition', 570000)">+ Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRO 4 -->
+    <div class="card" style="--i:4" data-categoria="carro" data-nome="Lamborghini Huracán">
+        <div style="overflow:hidden;position:relative;">
+            <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=400&q=80" alt="Lamborghini Huracán">
+            <button class="fav" onclick="toggleFav(this)">♡</button>
+        </div>
+        <div class="card-corpo">
+            <div class="card-cat">supercar · carro</div>
+            <div class="card-nome">Lamborghini Huracán</div>
+            <div class="card-desc">5.2 V10 NA · 630cv · 2022</div>
+            <div class="preco">R$ 3.200.000</div>
+            <div class="card-botoes">
+                <button class="btn" onclick="comprarAgora('Lamborghini Huracán', 3200000)">Comprar</button>
+                <button class="btn-carrinho" onclick="adicionarCarrinho('Lamborghini Huracán', 3200000)">+ Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRO 5 – OFERTA -->
+    <div class="card" style="--i:5" data-categoria="carro oferta" data-nome="Mercedes-AMG C63">
+        <div style="overflow:hidden;position:relative;">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=400&q=80" alt="Mercedes AMG C63">
+            <button class="fav" onclick="toggleFav(this)">♡</button>
+        </div>
+        <div class="card-corpo">
+            <div class="card-cat">sedã esportivo · carro</div>
+            <div class="card-nome">Mercedes-AMG C63</div>
+            <div class="card-desc">2.0 Turbo Híbrido · 680cv · 2023</div>
+            <div class="tag-oferta">🔥 Oferta</div>
+            <div class="preco-original">R$ 820.000</div>
+            <div class="preco">R$ 749.000</div>
+            <div class="card-botoes">
+                <button class="btn" onclick="comprarAgora('Mercedes-AMG C63', 749000)">Comprar</button>
+                <button class="btn-carrinho" onclick="adicionarCarrinho('Mercedes-AMG C63', 749000)">+ Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRO 6 -->
+    <div class="card" style="--i:6" data-categoria="carro" data-nome="Audi RS6 Avant">
+        <div style="overflow:hidden;position:relative;">
+            <img src="https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=400&q=80" alt="Audi RS6">
+            <button class="fav" onclick="toggleFav(this)">♡</button>
+        </div>
+        <div class="card-corpo">
+            <div class="card-cat">perua esportiva · carro</div>
+            <div class="card-nome">Audi RS6 Avant</div>
+            <div class="card-desc">4.0 V8 Biturbo · 600cv · 2022</div>
+            <div class="preco">R$ 1.350.000</div>
+            <div class="card-botoes">
+                <button class="btn" onclick="comprarAgora('Audi RS6 Avant', 1350000)">Comprar</button>
+                <button class="btn-carrinho" onclick="adicionarCarrinho('Audi RS6 Avant', 1350000)">+ Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOTO 1 -->
+    <div class="card" style="--i:7" data-categoria="moto" data-nome="Ducati Panigale V4">
+        <div style="overflow:hidden;position:relative;">
+            <img src="https://i0.statig.com.br/bancodeimagens/ar/w5/5r/arw55r0wkzmncsozry20g04d5.jpg" alt="Ducati Panigale V4">
+            <button class="fav" onclick="toggleFav(this)">♡</button>
+        </div>
+        <div class="card-corpo">
+            <div class="card-cat">supersport · moto</div>
+            <div class="card-nome">Ducati Panigale V4</div>
+            <div class="card-desc">1103cc · 214cv · 2023</div>
+            <div class="preco">R$ 185.000</div>
+            <div class="card-botoes">
+                <button class="btn" onclick="comprarAgora('Ducati Panigale V4', 185000)">Comprar</button>
+                <button class="btn-carrinho" onclick="adicionarCarrinho('Ducati Panigale V4', 185000)">+ Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOTO 2 – OFERTA -->
+    <div class="card" style="--i:8" data-categoria="moto oferta" data-nome="Honda CBR 1000RR">
+        <div style="overflow:hidden;position:relative;">
+            <img src="data:image/jpeg;base64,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" alt="Honda CBR">
+            <button class="fav" onclick="toggleFav(this)">♡</button>
+        </div>
+        <div class="card-corpo">
+            <div class="card-cat">supersport · moto</div>
+            <div class="card-nome">Honda CBR 1000RR</div>
+            <div class="card-desc">999cc · 217cv · 2022</div>
+            <div class="tag-oferta">🔥 Oferta</div>
+            <div class="preco-original">R$ 140.000</div>
+            <div class="preco">R$ 119.000</div>
+            <div class="card-botoes">
+                <button class="btn" onclick="comprarAgora('Honda CBR 1000RR', 119000)">Comprar</button>
+                <button class="btn-carrinho" onclick="adicionarCarrinho('Honda CBR 1000RR', 119000)">+ Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOTO 3 -->
+    <div class="card" style="--i:9" data-categoria="moto" data-nome="Kawasaki Ninja ZX-10R">
+        <div style="overflow:hidden;position:relative;">
+            <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=400&q=80" alt="Kawasaki Ninja">
+            <button class="fav" onclick="toggleFav(this)">♡</button>
+        </div>
+        <div class="card-corpo">
+            <div class="card-cat">supersport · moto</div>
+            <div class="card-nome">Kawasaki Ninja ZX-10R</div>
+            <div class="card-desc">998cc · 203cv · 2023</div>
+            <div class="preco">R$ 132.000</div>
+            <div class="card-botoes">
+                <button class="btn" onclick="comprarAgora('Kawasaki Ninja ZX-10R', 132000)">Comprar</button>
+                <button class="btn-carrinho" onclick="adicionarCarrinho('Kawasaki Ninja ZX-10R', 132000)">+ Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOTO 4 -->
+    <div class="card" style="--i:10" data-categoria="moto" data-nome="Yamaha R1">
+        <div style="overflow:hidden;position:relative;">
+            <img src="data:image/jpeg;base64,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" alt="Yamaha R1">
+            <button class="fav" onclick="toggleFav(this)">♡</button>
+        </div>
+        <div class="card-corpo">
+            <div class="card-cat">supersport · moto</div>
+            <div class="card-nome">Yamaha R1</div>
+            <div class="card-desc">998cc · 200cv · 2023</div>
+            <div class="preco">R$ 125.000</div>
+            <div class="card-botoes">
+                <button class="btn" onclick="comprarAgora('Yamaha R1', 125000)">Comprar</button>
+                <button class="btn-carrinho" onclick="adicionarCarrinho('Yamaha R1', 125000)">+ Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="semResultados">Nenhum veículo encontrado.</div>
+
+</div><!-- fim .filmes -->
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="fecharTudo()"></div>
+
+<!-- LOGIN -->
+<div id="loginBox">
+    <div class="modal-header">
+        LOGIN
+        <button class="fechar" onclick="fecharLogin()">✕</button>
+    </div>
+    <div class="modal-corpo">
+        <input type="text" id="nome" placeholder="Seu nome" oninput="validarNome(this)">
+        <input type="email" id="email" placeholder="Seu email">
+        <input type="password" id="senha" placeholder="Sua senha">
+        <div class="dica">A senha deve ter pelo menos 1 letra maiúscula e 1 número</div>
+        <label class="show-pass">
+            <input type="checkbox" onchange="toggleSenha()"> Mostrar senha
+        </label>
+        <button class="btn" style="width:100%;text-align:center;" onclick="entrar()">Entrar</button>
+    </div>
+</div>
+
+<!-- barra de CARRINHO -->
+<div id="carrinhoSidebar">
+    <div class="carr-header">
+        🛒 CARRINHO
+        <button class="fechar" onclick="fecharCarrinho()">✕</button>
+    </div>
+    <div class="carr-itens" id="carrinhoItens">
+        <p style="color:#7070a0;font-size:12px;text-align:center;margin-top:40px;letter-spacing:2px;">CARRINHO VAZIO</p>
+    </div>
+    <div class="carr-footer">
+        <div class="carr-total">
+            <span>TOTAL</span>
+            <span id="carrinhoTotal">R$ 0</span>
+        </div>
+        <button class="btn" style="width:100%;text-align:center;margin-bottom:10px;" onclick="mostrarPagamento()">
+            Finalizar Compra
+        </button>
+    </div>
+
+    <!-- PAGAMENTO -->
+    <div id="pagamentoBox">
+        <h3>📱 PAGAMENTO VIA PIX</h3>
+        <p style="font-size:12px;color:#7070a0;line-height:1.6;margin-bottom:12px;">Copie a chave PIX abaixo e realize o pagamento pelo seu banco:</p>
+        <div class="pix-code" id="pixChave">546.823.408-40</div>
+        <button class="btn" style="width:100%;text-align:center;margin-bottom:12px;" onclick="copiarPix()">Copiar Chave PIX</button>
+        <button class="btn" style="width:100%;text-align:center;background:#e8b800;color:#0a0a0f;border-color:#e8b800;" onclick="confirmarPedido()">
+            ✓ Confirmar Pedido
+        </button>
+    </div>
+</div>
+
+<!-- BOTÃO FLUTUANTE -->
+<button id="carritoBtn" onclick="toggleCarrinho()">
+    🛒
+    <span id="carritoCount">0</span>
+</button>
+
+<footer>ALG MOTORS © 2025 · Todos os direitos reservados</footer>
+
+<script>
+// ── DADOS ──
+var carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+// ── COMPRAR AGORA (atalho) ──
+function comprarAgora(nome, preco) {
+    var nomeUsuario = localStorage.getItem("nomeUsuario");
+    if (!nomeUsuario) {
+        alert("Faça login antes de comprar!");
+        abrirLogin();
+        return;
+    }
+    adicionarCarrinho(nome, preco);
+    document.getElementById("carrinhoSidebar").classList.add("aberto");
+    document.getElementById("overlay").style.display = "block";
+    document.getElementById("pagamentoBox").style.display = "block";
+}
+
+
+function buscar() {
+    var termo = document.getElementById("busca").value.toLowerCase().trim();
+    var cards = document.querySelectorAll("#listaCards .card");
+    var encontrou = false;
+
+    cards.forEach(function(card) {
+        var nome = card.getAttribute("data-nome").toLowerCase();
+        var cat = card.getAttribute("data-categoria").toLowerCase();
+        var desc = card.querySelector(".card-desc").textContent.toLowerCase();
+        var visivel = nome.includes(termo) || cat.includes(termo) || desc.includes(termo);
+
+        if (visivel) {
+            card.classList.remove("escondido");
+            encontrou = true;
+        } else {
+            card.classList.add("escondido");
+        }
+    });
+
+    document.getElementById("semResultados").style.display = encontrou ? "none" : "block";
+}
+
+// ── FILTRO POR CATEGORIA ──
+var categoriaAtiva = "todos";
+
+function filtrar(cat, btn) {
+    categoriaAtiva = cat;
+
+    // atualiza botões dos filtros
+    document.querySelectorAll(".filtro-btn").forEach(function(b){ b.classList.remove("ativo"); });
+    document.querySelectorAll("nav a").forEach(function(a){ a.classList.remove("ativo"); });
+    if (btn) btn.classList.add("ativo");
+
+    var cards = document.querySelectorAll("#listaCards .card");
+    var encontrou = false;
+    var termo = document.getElementById("busca").value.toLowerCase().trim();
+
+    cards.forEach(function(card) {
+        var cardCat = card.getAttribute("data-categoria");
+        var nome = card.getAttribute("data-nome").toLowerCase();
+        var desc = card.querySelector(".card-desc").textContent.toLowerCase();
+
+        var catOk = cat === "todos" || cardCat.includes(cat);
+        var buscaOk = termo === "" || nome.includes(termo) || desc.includes(termo) || cardCat.includes(termo);
+
+        if (catOk && buscaOk) {
+            card.classList.remove("escondido");
+            encontrou = true;
+        } else {
+            card.classList.add("escondido");
+        }
+    });
+
+    document.getElementById("semResultados").style.display = encontrou ? "none" : "block";
+
+    // atualiza título
+    var titulos = { todos:"Veículos em Destaque", carro:"Carros", moto:"Motos", oferta:"Ofertas Especiais" };
+    document.querySelector(".container h2").textContent = titulos[cat] || "Veículos";
+
+    return false;
+}
+
+// ── CARRINHO: ADICIONAR ──
+function adicionarCarrinho(nome, preco) {
+    carrinho.push({ nome:nome, preco:preco, uid:Date.now() });
+    salvarCarrinho();
+    atualizarCarrinho();
+
+    // feedback visual no botão
+    var btns = document.querySelectorAll(".btn-carrinho");
+    btns.forEach(function(b){
+        if (b.getAttribute("onclick") && b.getAttribute("onclick").includes(nome.replace(/'/g,"\\'"))) {
+            var orig = b.textContent;
+            b.textContent = "✓ Adicionado!";
+            b.style.background = "#00d68f";
+            b.style.color = "#0a0a0f";
+            setTimeout(function(){ b.textContent = orig; b.style.background = ""; b.style.color = ""; }, 1500);
+        }
+    });
+}
+
+// ── CARRINHO: REMOVER ──
+function remover(uid) {
+    carrinho = carrinho.filter(function(item){ return item.uid !== uid; });
+    salvarCarrinho();
+    atualizarCarrinho();
+}
+
+// ── CARRINHO: SALVAR ──
+function salvarCarrinho() {
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+}
+
+// ── CARRINHO: ATUALIZAR TELA ──
+function atualizarCarrinho() {
+    document.getElementById("carritoCount").textContent = carrinho.length;
+
+    var total = 0;
+    carrinho.forEach(function(item){ total += item.preco; });
+    document.getElementById("carrinhoTotal").textContent = "R$ " + total.toLocaleString("pt-BR");
+
+    var itens = document.getElementById("carrinhoItens");
+
+    if (carrinho.length === 0) {
+        itens.innerHTML = '<p style="color:#7070a0;font-size:12px;text-align:center;margin-top:40px;letter-spacing:2px;">CARRINHO VAZIO</p>';
+        return;
+    }
+
+    itens.innerHTML = "";
+    carrinho.forEach(function(item) {
+        itens.innerHTML += `
+        <div class="carr-item">
+            <div>
+                <div class="carr-item-nome">${item.nome}</div>
+                <div class="carr-item-preco">R$ ${item.preco.toLocaleString("pt-BR")}</div>
+            </div>
+            <button class="remover" onclick="remover(${item.uid})">✕</button>
+        </div>`;
+    });
+}
+
+// ── CARRINHO: ABRIR/FECHAR ──
+function toggleCarrinho() {
+    document.getElementById("carrinhoSidebar").classList.toggle("aberto");
+    document.getElementById("overlay").style.display = "block";
+}
+function fecharCarrinho() {
+    document.getElementById("carrinhoSidebar").classList.remove("aberto");
+    document.getElementById("overlay").style.display = "none";
+    esconderPagamento();
+}
+
+// ── PAGAMENTO ──
+function mostrarPagamento() {
+    if (carrinho.length === 0) {
+        alert("Adicione itens ao carrinho primeiro!");
+        return;
+    }
+    var nome = localStorage.getItem("nomeUsuario");
+    if (!nome) {
+        alert("Faça login antes de finalizar!");
+        fecharCarrinho();
+        abrirLogin();
+        return;
+    }
+    document.getElementById("pagamentoBox").style.display = "block";
+}
+
+function esconderPagamento() {
+    document.getElementById("pagamentoBox").style.display = "none";
+    document.querySelectorAll(".pag-btn").forEach(function(b){ b.classList.remove("ativo"); });
+    document.getElementById("camposPix").style.display = "none";
+    document.getElementById("camposCartao").style.display = "none";
+    document.getElementById("camposBoleto").style.display = "none";
+    document.getElementById("camposFinanc").style.display = "none";
+}
+
+function selecionarPag(tipo, btn) {
+    document.querySelectorAll(".pag-btn").forEach(function(b){ b.classList.remove("ativo"); });
+    btn.classList.add("ativo");
+
+    document.getElementById("camposPix").style.display = "none";
+    document.getElementById("camposCartao").style.display = "none";
+    document.getElementById("camposBoleto").style.display = "none";
+    document.getElementById("camposFinanc").style.display = "none";
+
+    if (tipo === "pix") document.getElementById("camposPix").style.display = "block";
+    if (tipo === "cartao") document.getElementById("camposCartao").style.display = "block";
+    if (tipo === "boleto") document.getElementById("camposBoleto").style.display = "block";
+    if (tipo === "financ") document.getElementById("camposFinanc").style.display = "block";
+}
+
+function copiarPix() {
+    var chave = document.getElementById("pixChave").textContent;
+    navigator.clipboard.writeText(chave).then(function() {
+        alert("Chave PIX copiada: " + chave);
+    });
+}
+
+function confirmarPedido() {
+    var nome = localStorage.getItem("nomeUsuario");
+    alert("✅ Pedido confirmado!\nObrigado, " + nome + "!\nRealize o pagamento via PIX para a chave:546.823.408.40");
+    carrinho = [];
+    salvarCarrinho();
+    atualizarCarrinho();
+    fecharCarrinho();
+}
+
+// ── MÁSCARAS ──
+function mascaraCartao(input) {
+    var v = input.value.replace(/\D/g,"").substring(0,16);
+    input.value = v.replace(/(.{4})/g,"$1 ").trim();
+}
+function mascaraData(input) {
+    var v = input.value.replace(/\D/g,"").substring(0,4);
+    if (v.length > 2) v = v.substring(0,2) + "/" + v.substring(2);
+    input.value = v;
+}
+function mascaraCPF(input) {
+    var v = input.value.replace(/\D/g,"").substring(0,11);
+    v = v.replace(/(\d{3})(\d)/,"$1.$2")
+         .replace(/(\d{3})(\d)/,"$1.$2")
+         .replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+    input.value = v;
+}
+
+// ── FAVORITOS ──
+function toggleFav(btn) {
+    btn.classList.toggle("ativo");
+    btn.textContent = btn.classList.contains("ativo") ? "♥" : "♡";
+}
+
+// ── LOGIN ──
+function abrirLogin() {
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("overlay").style.display = "block";
+}
+function fecharLogin() {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("overlay").style.display = "none";
+}
+function fecharTudo() {
+    fecharLogin();
+    fecharCarrinho();
+}
+function validarNome(input) {
+    input.value = input.value.replace(/[^A-Za-zÀ-ÿ\s]/g,"");
+}
+function toggleSenha() {
+    var s = document.getElementById("senha");
+    s.type = s.type === "password" ? "text" : "password";
+}
+function entrar() {
+    var nome = document.getElementById("nome").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var senha = document.getElementById("senha").value;
+
+    if (!nome || !email || !senha) { alert("Preencha todos os campos!"); return; }
+    if (!email.includes("@")) { alert("Email inválido!"); return; }
+    if (!/^(?=.*[A-Z])(?=.*\d).+$/.test(senha)) {
+        alert("Senha precisa de 1 letra maiúscula e 1 número!");
+        return;
+    }
+
+    localStorage.setItem("nomeUsuario", nome);
+    document.getElementById("status").textContent = "● " + nome;
+    document.getElementById("status").classList.add("logado");
+    fecharLogin();
+}
+
+// ── INIT ──
+window.onload = function() {
+    atualizarCarrinho();
+    var nome = localStorage.getItem("nomeUsuario");
+    if (nome) {
+        document.getElementById("status").textContent = "● " + nome;
+        document.getElementById("status").classList.add("logado");
+    }
+};
+</script>
+</body>
+</html>
